@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  integrity="sha512-8y3YFJQ2xI+4XeU7zxdjC21K+vXvmb8UPxP9yshN7grUZLhPvFXZ2QeV4GEyR1EfdMLeJ9UJ9h+TdnZkZCjQ5A=="
+  crossorigin="anonymous"
+  referrerpolicy="no-referrer"
+/>
+
+    <title>أميرة جابر - كوتشينج وتطوير الذات</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); */
+            color: #333;
+            overflow-x: hidden;
+             font-family: "Cairo", sans-serif;
+
+        }
+
+        /* Navbar */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: float 3s ease-in-out infinite;
+            font-family: "Times New Roman";
+
+ 
+     
+        }
+
+
+@media (max-width: 768px) {
+  .logo img {
+    width: 140px; /* على الموبايل */
+  }
+}
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            /* background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); */
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            margin-right: 2rem;
+        }
+
+        .social-links a {
+            color: #4facfe;
+            text-decoration: none;
+            font-size: 2rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+
+        .social-links a:hover {
+            /* background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); */
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Mobile Menu Button */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: #4facfe;
+            border-radius: 3px;
+            transition: all 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 4rem 2rem;
+            text-align: center;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: 
+                 linear-gradient(135deg, rgba(0, 0, 0, 0.3)),
+                url('https://images.unsplash.com/photo-1672725005092-6661d334af0f?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170') center/cover no-repeat;
+            position: relative;
+            background-attachment: fixed;
+
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 1rem;
+            animation: slideDown 1s ease-out;
+            text-shadow: 3px 3px 20px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: white;
+            max-width: 800px;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            animation: slideUp 1s ease-out;
+            text-shadow: 2px 2px 15px rgba(0,0,0,0.5);
+            background: rgba(0, 0, 0, 0.2);
+            padding: 1.5rem 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Sessions Grid */
+        .sessions-section {
+            background: white;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sessions-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .session-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .session-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(79, 172, 254, 0.4);
+        }
+
+        .session-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .session-content {
+            padding: 1.5rem;
+        }
+
+        .session-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #4facfe;
+        }
+
+        .session-desc {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .session-price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #00b4d8;
+            margin-bottom: 1rem;
+        }
+
+        .book-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .book-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(79, 172, 254, 0.5);
+        }
+
+        /* Testimonials */
+        .testimonials {
+ background: 
+                 linear-gradient(135deg, rgba(0, 0, 0, 0.3)),
+                url('https://images.unsplash.com/photo-1620862160024-5e54c388e7e9?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1171') center/cover no-repeat;
+                        padding: 4rem 2rem;
+            color: white;
+        }
+
+        .testimonials-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: fadeIn 1s ease-in;
+        }
+
+        .stars {
+            color: #ffd700;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-text {
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.4s;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #4facfe;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: #00f2fe;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #4facfe;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #4facfe;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(79, 172, 254, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a2e;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+                padding: 1rem;
+            }
+            
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                background: white;
+                flex-direction: column;
+                width: 100%;
+                padding: 2rem;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+                transition: right 0.3s;
+                gap: 1rem;
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+
+            .social-links {
+                flex-direction: column;
+                margin-right: 0;
+                margin-top: 1rem;
+                gap: 0.5rem;
+            }
+
+            .social-links a {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Amira Mubaraki</div>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="nav-links" id="navLinks">
+                <a href="#home">الرئيسية</a>
+                <a href="#sessions">الجلسات</a>
+                <a href="#testimonials">آراء العملاء</a>
+                <div class="social-links">
+  <!-- Instagram -->
+  <a href="https://www.instagram.com/ala_altabia/" target="_blank" style="text-decoration: none;">
+    <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" fill="#E4405F" viewBox="0 0 24 24">
+      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.331 3.608 1.306.975.975 1.244 2.242 1.306 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.331 2.633-1.306 3.608-.975.975-2.242 1.244-3.608 1.306-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.331-3.608-1.306-.975-.975-1.244-2.242-1.306-3.608C2.175 15.747 2.163 15.367 2.163 12s.012-3.584.07-4.85c.062-1.366.331-2.633 1.306-3.608.975-.975 2.242-1.244 3.608-1.306C8.416 2.175 8.796 2.163 12 2.163zm0 1.837c-3.17 0-3.548.012-4.796.07-1.013.046-1.562.218-1.923.37-.484.188-.83.414-1.193.777-.363.363-.589.709-.777 1.193-.152.361-.324.91-.37 1.923-.058 1.248-.07 1.626-.07 4.796s.012 3.548.07 4.796c.046 1.013.218 1.562.37 1.923.188.484.414.83.777 1.193.363.363.709.589 1.193.777.361.152.91.324 1.923.37 1.248.058 1.626.07 4.796.07s3.548-.012 4.796-.07c1.013-.046 1.562-.218 1.923-.37.484-.188.83-.414 1.193-.777.363-.363.589-.709.777-1.193.152-.361.324-.91.37-1.923.058-1.248.07-1.626.07-4.796s-.012-3.548-.07-4.796c-.046-1.013-.218-1.562-.37-1.923-.188-.484-.414-.83-.777-1.193-.363-.363-.709-.589-1.193-.777-.361-.152-.91-.324-1.923-.37-1.248-.058-1.626-.07-4.796-.07zM12 5.838A6.162 6.162 0 1 0 12 18.162 6.162 6.162 0 1 0 12 5.838zm0 10.162A3.999 3.999 0 1 1 12 8a3.999 3.999 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 1 0 0-2.881z"/>
+    </svg>
+  </a>
+
+  <a href="https://www.youtube.com/@ala_altabiaa" target="_blank" style="text-decoration: none;">
+    <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" fill="#FF0000" viewBox="0 0 24 24">
+      <path d="M23.498 6.186a2.993 2.993 0 0 0-2.108-2.117C19.505 3.5 12 3.5 12 3.5s-7.505 0-9.39.569A2.993 2.993 0 0 0 .502 6.186 31.46 31.46 0 0 0 0 12a31.46 31.46 0 0 0 .502 5.814 2.993 2.993 0 0 0 2.108 2.117C4.495 20.5 12 20.5 12 20.5s7.505 0 9.39-.569a2.993 2.993 0 0 0 2.108-2.117A31.46 31.46 0 0 0 24 12a31.46 31.46 0 0 0-.502-5.814zM9.75 15.02v-6.04L15.5 12l-5.75 3.02z"/>
+    </svg>
+  </a>  <a href="https://wa.me/966533160520" target="_blank" style="text-decoration: none;">
+    <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" fill="#25D366" viewBox="0 0 24 24">
+      <path d="M12.004 2.004c-5.522 0-9.996 4.474-9.996 9.996 0 1.762.463 3.447 1.343 4.937l-1.425 5.217 5.333-1.399c1.443.787 3.05 1.195 4.745 1.195h.001c5.522 0 9.996-4.474 9.996-9.996s-4.474-9.95-9.997-9.95zm5.657 14.445c-.238.668-1.386 1.27-1.905 1.304-.511.031-1.145.045-1.848-.118-.426-.1-.973-.314-1.68-.614-2.961-1.271-4.88-4.238-5.027-4.442-.146-.203-1.201-1.598-1.201-3.051s.763-2.163 1.035-2.465c.272-.303.593-.379.79-.379h.567c.182.008.429-.07.672.512.238.571.805 1.97.875 2.111.07.142.116.306.022.49-.093.184-.14.299-.275.46-.138.165-.29.369-.415.496-.138.138-.282.29-.122.57.159.28.709 1.167 1.52 1.888 1.045.932 1.924 1.219 2.205 1.357.281.138.445.122.608-.073.159-.188.697-.812.884-1.087.184-.272.377-.23.629-.138.256.094 1.623.766 1.903.905.28.138.465.205.534.318.07.113.07.662-.168 1.33z"/>
+    </svg>
+  </a>                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1> جلسة كوتشينج شخصية مع أميرة جابر</h1>
+        <p>خطوة نحو الهدوء والوضوح</p>
+        <p>هل تحسين إنك وصلتِ لمرحلة "تعبت من التفكير"؟<br>
+        أحيانًا نحس إننا نعرف الحل، بس ما نعرف "من وين نبدأ".<br>
+        الجلسة هذه مساحة آمنة لك… تتكلمين، تُعبّرين، وتبدئين تستعيدين توازنك من جديد</p>
+    </section>
+
+    <!-- Sessions Section -->
+    <section class="sessions-section" id="sessions">
+        <h2 class="section-title"> الجلسات المتاحة</h2>
+        <div class="sessions-grid">
+            <!-- Session 1 -->
+            <div class="session-card">
+                <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=500&h=350&fit=crop" alt="جلسة كوتشينج" class="session-image" loading="eager">
+                <div class="session-content">
+                    <h3 class="session-title"> جلسة كوتشينج شخصية</h3>
+                    <p class="session-desc">مساحة آمنة وسرّية بالكامل، تحليل دقيق للمشاعر، وخطة متابعة شخصية</p>
+                    <div class="session-price">199 ريال</div>
+                    <button class="book-btn" onclick="openModal('جلسة كوتشينج شخصية')"> اضغطي هنا للحجز</button>
+                </div>
+            </div>
+
+            <!-- Session 2 -->
+            <div class="session-card">
+                <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=500&h=350&fit=crop" alt="الدلع والأنوثة" class="session-image" loading="eager">
+                <div class="session-content">
+                    <h3 class="session-title">أهلاً بالدلع أهلاً بالأنوثة</h3>
+                    <p class="session-desc">استعيدي أنوثتك وثقتك بنفسك من خلال جلسة مخصصة للدلع والاهتمام بذاتك</p>
+                    <div class="session-price">249 ريال</div>
+                    <button class="book-btn" onclick="openModal('أهلاً بالدلع أهلاً بالأنوثة')"> اضغطي هنا للحجز</button>
+                </div>
+            </div>
+
+            <!-- Session 3 -->
+            <div class="session-card">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&h=350&fit=crop" alt="استشارة خاصة" class="session-image" loading="eager">
+                <div class="session-content">
+                    <h3 class="session-title"> استشارة خاصة</h3>
+                    <p class="session-desc">استشارة فردية مكثفة لحل مشكلة محددة أو اتخاذ قرار مهم في حياتك</p>
+                    <div class="session-price">299 ريال</div>
+                    <button class="book-btn" onclick="openModal('استشارة خاصة')"> اضغطي هنا للحجز</button>
+                </div>
+            </div>
+                  <!-- Session 5 -->
+            <div class="session-card">
+                <img src="https://images.unsplash.com/photo-1542353436-312f0e1f67ff?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=942" alt="استشارة خاصة" class="session-image" loading="eager">
+                <div class="session-content">
+                    <h3 class="session-title">تمرين تفريغ الضغط</h3>
+                    <p class="session-desc"> ستتعلمين تمرينًا عمليًا بسيطًا يساعدك على تفريغ الضغط الذهني وإعادة تنظيم أفكارك، مما يتيح لك الفرصة للاستمتاع بلحظات من الهدوء والصفاء </p>
+                    <div class="session-price">199 ريال</div>
+                    <button class="book-btn" onclick="openModal('تمرين تفريغ الضغط')"> اضغطي هنا للحجز</button>
+                </div>
+            </div>
+
+            <!-- Session 4 -->
+            <div class="session-card">
+                <img src="https://images.unsplash.com/photo-1509368906416-7bbcc129daae?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170" alt="حب الذات" class="session-image" loading="eager">
+                <div class="session-content">
+                    <h3 class="session-title"> كيف أحبك؟</h3>
+                    <p class="session-desc">رحلة عميقة لاكتشاف حب الذات الحقيقي وبناء علاقة صحية مع نفسك</p>
+                    <div class="session-price">349 ريال</div>
+                    <button class="book-btn" onclick="openModal('كيف أحبك؟')"> اضغطي هنا للحجز</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <h2 class="section-title" style="color: white;"> آراء العملاء</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">الجلسة مع أميرة كانت نقطة تحول في حياتي. ساعدتني أفهم نفسي أكثر وأبدأ من جديد بثقة ووضوح</p>
+                <p class="testimonial-author">نورة العنزي</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">أسلوب أميرة في الكوتشينج مريح جداً ومحفز. حسيت إني في جلسة قهوة مع صديقة تفهمني بعمق</p>
+                <p class="testimonial-author">لينا القحطاني</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">استعدت توازني وحبي لنفسي بفضل الجلسات. أميرة حقيقي قدرت تساعدني أشوف الأمور بمنظور جديد</p>
+                <p class="testimonial-author">جود السبيعي</p>
+            </div>
+               <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">تجربتي كانت عميقة ومؤثرة. تعلمت كيف أوازن بين شغلي وحياتي الخاصة، وكيف أتعامل مع أفكاري بدون قلق. فعلاً حسّيت براحة داخلية ما كنت أتوقعها</p>
+                <p class="testimonial-author">رهف المطيري</p>
+            </div>
+               <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">أميرة ساعدتني أرجع أؤمن بنفسي من جديد. بعد فترة طويلة من التشتت، صرت أعرف كيف أعبّر عن مشاعري وأحدد أولوياتي بثقة ووضوح</p>
+                <p class="testimonial-author">ميان الشمري</p>
+            </div>
+
+               <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">بعد جلسات التأمل والتوجيه، بدأت أفهم نفسي أكثر وأتعامل مع ضغوطي بطريقة أهدأ. شعرت بأن حياتي صارت أخفّ وأكثر انسجامًا</p>
+                <p class="testimonial-author">سارة العتيبي</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Modal -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">×</span>
+            <h2 style="color: #4facfe; margin-bottom: 2rem; text-align: center;"> نموذج الحجز</h2>
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label>نوع الجلسة *</label>
+                    <input type="text" id="sessionType" readonly>
+                </div>
+                <div class="form-group">
+                    <label>الاسم الكامل *</label>
+                    <input type="text" id="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label>وسيلة التواصل المفضلة *</label>
+                    <select id="contactMethod" required>
+                        <option value="">اختاري...</option>
+                        <option value="whatsapp">واتساب</option>
+                        <option value="email">إيميل</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>رقم الواتساب أو الإيميل *</label>
+                    <input type="text" id="contact" required>
+                </div>
+                <div class="form-group">
+                    <label>ما أكثر شيء تشعرين به هذه الفترة؟ *</label>
+                    <textarea id="feelings" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>ما تتمنين تحقيقه من الجلسة؟ *</label>
+                    <textarea id="goals" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>هل سبق وجربتِ جلسات كوتشينج من قبل؟ *</label>
+                    <select id="previousExperience" required>
+                        <option value="">اختاري...</option>
+                        <option value="yes">نعم</option>
+                        <option value="no">لا</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>الوقت المناسب لك *</label>
+                    <select id="preferredTime" required>
+                        <option value="">اختاري...</option>
+                        <option value="morning">صباحاً</option>
+                        <option value="evening">مساءً</option>
+                        <option value="flexible">مرن</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-btn">إرسال </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p> "أحياناً كل ما تحتاجينه هو محادثة صادقة تعيدك لنفسك" </p>
+        <p style="margin-top: 1rem;">© 2025 أميرة جابر - جميع الحقوق محفوظة</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        function openModal(sessionName) {
+            document.getElementById('bookingModal').style.display = 'flex';
+            document.getElementById('sessionType').value = sessionName;
+        }
+
+        function closeModal() {
+            document.getElementById('bookingModal').style.display = 'none';
+        }
+
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const sessionType = document.getElementById('sessionType').value;
+            const fullName = document.getElementById('fullName').value;
+            const contactMethod = document.getElementById('contactMethod').value;
+            const contact = document.getElementById('contact').value;
+            const feelings = document.getElementById('feelings').value;
+            const goals = document.getElementById('goals').value;
+            const previousExperience = document.getElementById('previousExperience').value;
+            const preferredTime = document.getElementById('preferredTime').value;
+
+            // تحويل الوقت المفضل للعربي
+            let timeText = 'مرن';
+            if (preferredTime === 'morning') timeText = 'صباحاً';
+            else if (preferredTime === 'evening') timeText = 'مساءً';
+
+            // تحويل التجربة السابقة للعربي
+            let expText = previousExperience === 'yes' ? 'نعم' : 'لا';
+
+            // إنشاء الرسالة
+            const message = 
+`🌸 *حجز جلسة جديدة* 🌸
+
+📋 *نوع الجلسة:* ${sessionType}
+👤 *الاسم:* ${fullName}
+📱 *وسيلة التواصل:* ${contactMethod}
+📧 *التواصل:* ${contact}
+
+💭 *المشاعر الحالية:*
+${feelings}
+
+🎯 *الأهداف من الجلسة:*
+${goals}
+
+✅ *تجربة سابقة:* ${expText}
+⏰ *الوقت المفضل:* ${timeText}`;
+
+            // رقم الواتساب
+            const phoneNumber = '966533160520';
+            
+            // إنشاء رابط الواتساب
+            const whatsappURL = 'https://wa.me/' + phoneNumber + '?text=' + encodeURIComponent(message);
+            
+            // فتح الواتساب
+            window.open(whatsappURL, '_blank');
+            
+            // إغلاق النافذة بعد ثانية
+            setTimeout(function() {
+                closeModal();
+                document.getElementById('bookingForm').reset();
+            }, 1000);
+        });
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('bookingModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+                // Close mobile menu after clicking
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
